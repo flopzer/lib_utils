@@ -6,10 +6,17 @@ build-backend = "setuptools.build_meta"
 name = "lib_utils"
 version = "0.1.0"
 description = "Boîte à outils perso (gmail, etc.)"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 dependencies = [
     "python-dotenv>=1.0.0",
 ]
 
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+
 [tool.setuptools.packages.find]
 include = ["lib_utils*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

@@ -1,4 +1,4 @@
-from .send import send_mail, notify_me
 from .client import GmailConfigError
+from .send import notify_me, send_mail
 
-__all__ = ["send_mail", "notify_me", "GmailConfigError"]
+__all__ = ["GmailConfigError", "notify_me", "send_mail"]

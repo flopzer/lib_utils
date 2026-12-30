@@ -54,9 +54,18 @@ lib_utils/
 │       ├── __init__.py
 │       ├── client.py   # connexion SMTP + lecture des credentials
 │       └── send.py     # send_mail(), notify_me()
+├── tests/
 ├── .env.example
 ├── pyproject.toml
 └── README.md
+```
+
+## Tests
+
+```bash
+pip install -e ".[dev]"
+pytest
+ruff check .
 ```
 
 ## Ajouter un nouvel outil

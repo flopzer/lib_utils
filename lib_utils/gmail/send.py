@@ -3,21 +3,20 @@ Envoi de mails via Gmail (SMTP + mot de passe d'application).
 """
 
 import mimetypes
-import os
+from collections.abc import Iterable
 from email.message import EmailMessage
 from pathlib import Path
-from typing import Iterable, Optional, Union
 
 from .client import get_credentials, get_notify_address, get_smtp_connection
 
 
 def _build_message(
-    to: Union[str, Iterable[str]],
+    to: str | Iterable[str],
     subject: str,
     body: str,
     from_addr: str,
     html: bool = False,
-    attachments: Optional[Iterable[Union[str, Path]]] = None,
+    attachments: Iterable[str | Path] | None = None,
 ) -> EmailMessage:
     msg = EmailMessage()
     msg["Subject"] = subject
@@ -45,11 +44,11 @@ def _build_message(
 
 
 def send_mail(
-    to: Union[str, Iterable[str]],
+    to: str | Iterable[str],
     subject: str,
     body: str,
     html: bool = False,
-    attachments: Optional[Iterable[Union[str, Path]]] = None,
+    attachments: Iterable[str | Path] | None = None,
 ) -> None:
     """
     Envoie un mail à un ou plusieurs destinataires.
@@ -69,7 +68,7 @@ def notify_me(
     subject: str,
     body: str,
     html: bool = False,
-    attachments: Optional[Iterable[Union[str, Path]]] = None,
+    attachments: Iterable[str | Path] | None = None,
 ) -> None:
     """
     S'envoie une notif à soi-même (utile pour des scripts/cron/alertes).
